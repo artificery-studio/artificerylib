@@ -1,0 +1,82 @@
+name: Publish mod to Maven
+
+description: >
+  Publish every Stonecutter variant's Gradle publication (JAR, its own POM,
+  Gradle module metadata and checksums) to the central GitHub Pages Maven repository.
+
+inputs:
+  repository:
+    description: Target repository owner/name
+    required: true
+  token:
+    description: Fine-grained PAT or GitHub App token with Contents write permission in the target repository
+    required: true
+  branch:
+    description: Branch where the repository stores src/
+    required: false
+    default: master
+  version:
+    description: Release version, without the leading v (used in the commit message)
+    required: true
+  gradle-task:
+    description: Gradle task that publishes to the repository registered by ARTIFICERY_MAVEN_DIR
+    required: false
+    default: publishAllPublicationsToArtificeryMavenRepository
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout Maven Repo
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ inputs.repository }}
+        ref: ${{ inputs.branch }}
+        token: ${{ inputs.token }}
+        persist-credentials: true
+        path: .maven-publisher-checkout
+
+    - name: Publish via Gradle
+      shell: pwsh
+      env:
+        VERSION: ${{ inputs.version }}
+        TARGET_BRANCH: ${{ inputs.branch }}
+        GRADLE_TASK: ${{ inputs.gradle-task }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+
+        $repo = Join-Path $env:GITHUB_WORKSPACE '.maven-publisher-checkout'
+        $mavenRepo = Join-Path $repo 'src'
+        New-Item -ItemType Directory -Force -Path $mavenRepo | Out-Null
+
+        $env:ARTIFICERY_MAVEN_DIR = [System.IO.Path]::GetFullPath($mavenRepo)
+
+        & ./gradlew $env:GRADLE_TASK --stacktrace
+        if ($LASTEXITCODE -ne 0) {
+          throw "❌ Gradle publish failed with exit code $LASTEXITCODE"
+        }
+
+        git -C $repo add -f -A -- src
+        if ($LASTEXITCODE -ne 0) {
+          throw "❌ Git add failed with exit code $LASTEXITCODE"
+        }
+
+        $changes = git -C $repo status --porcelain -- src
+        if (-not $changes) {
+          throw "❌ Gradle published nothing into $mavenRepo"
+        }
+        $changes | ForEach-Object { Write-Information "➕ $_" -InformationAction Continue }
+
+        git -C $repo `
+          -c 'user.name=github-actions[bot]' `
+          -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' `
+          commit -m "Publish artificerylib $env:VERSION"
+        if ($LASTEXITCODE -ne 0) {
+          throw "❌ Git commit failed with exit code $LASTEXITCODE"
+        }
+
+        git -C $repo push origin "HEAD:$env:TARGET_BRANCH"
+        if ($LASTEXITCODE -ne 0) {
+          throw "❌ Git push failed with exit code $LASTEXITCODE"
+        }
+
+        Write-Information "`n✅ Published artificerylib $env:VERSION to the Artificery Studio Maven" -InformationAction Continue

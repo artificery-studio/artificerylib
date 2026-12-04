@@ -1,0 +1,22 @@
+modLoader = "kotlinforforge"
+loaderVersion = "[4.3,)"
+license = "MPL-2.0"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+displayURL = "https://artificery.studio/"
+authors = "Artificery Studio"
+description = '''
+${description}
+'''
+logoFile = "assets/${id}/icon.png"
+logoBlur = false
+
+[[dependencies.${id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[${minecraftVersionVirtual},)"
+ordering = "NONE"
+side = "BOTH"

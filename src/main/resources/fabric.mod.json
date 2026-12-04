@@ -1,0 +1,30 @@
+{
+    "schemaVersion": 1,
+    "id": "${id}",
+    "version": "${version}",
+    "name": "${name}",
+    "description": "${description}",
+    "authors": ["Artificery Studio"],
+    "contact": {
+        "homepage": "https://artificery.studio/"
+    },
+    "license": "MPL-2.0",
+    "icon": "assets/${id}/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["studio.artificery.lib.ArtificeryLib"]
+    },
+    "depends": {
+        "minecraft": "~${minecraftVersionVirtual}"
+    },
+    "custom": {
+        "modmenu": {
+            "parent": {
+                "id": "artificery-studio",
+                "name": "Artificery Studio",
+                "description": "All installed Artificery mods."
+            },
+            "badges": ["library"]
+        }
+    }
+}
