@@ -22,7 +22,8 @@
             "parent": {
                 "id": "artificery-studio",
                 "name": "Artificery Studio",
-                "description": "All installed Artificery mods."
+                "description": "All installed Artificery mods.",
+                "icon": "assets/${id}/icon.png"
             },
             "badges": ["library"]
         }
