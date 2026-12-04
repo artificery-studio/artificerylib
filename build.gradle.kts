@@ -97,7 +97,7 @@ publishMods {
     modrinth {
         if (mod.isFabric) requires("fabric-api")
         if (mod.isNeoforge) requires("kotlin-for-forge")
-        embeds("permission-validator")
+        embeds("permissionvalidator")
 
         environment.set(SERVER_ONLY_CLIENT_OPTIONAL)
     }
