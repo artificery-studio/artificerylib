@@ -31,9 +31,9 @@ abstract class ArtificeryMod(protected val modId: String) {
 
     companion object {
         /**
-         * Returns an [Identifier] for the given namespace and path.
+         * [Identifier] of the given namespace and path.
          */
-        fun identifierOf(namespace: String, path: String): Identifier =
+        fun Identifier.of(namespace: String, path: String): Identifier =
             Identifier.fromNamespaceAndPath(namespace, path)
     }
 }
