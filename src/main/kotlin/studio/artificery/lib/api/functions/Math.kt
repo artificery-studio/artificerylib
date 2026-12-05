@@ -6,11 +6,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-package studio.artificery.lib.utils
+package studio.artificery.lib.api.functions
 
 import kotlin.random.Random
 
-object MathUtils {
+object Math {
     /**
      * A random [Long] between [min] and [max], inclusive.
      *

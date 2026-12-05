@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-package studio.artificery.lib.utils
+package studio.artificery.lib.api.functions
 
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
@@ -16,7 +16,7 @@ import net.minecraft.network.chat.MutableComponent
  * A utility object for [Component] texts & styling
  */
 @Suppress("unused")
-object TextUtils {
+object Text {
     fun MutableComponent.red() = this.withStyle(ChatFormatting.RED)
     fun red(text: String) = Component.translatable(text).red()
     fun red(text: Component) = text.copy().red()

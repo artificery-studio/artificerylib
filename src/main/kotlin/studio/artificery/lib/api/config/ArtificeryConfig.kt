@@ -10,7 +10,7 @@ package studio.artificery.lib.api.config
 
 import com.google.gson.GsonBuilder
 import org.apache.logging.log4j.Logger
-import studio.artificery.lib.utils.PathUtils.getConfigDir
+import studio.artificery.lib.api.functions.Path.getConfigDir
 import java.nio.file.Files
 import java.nio.file.Path
 

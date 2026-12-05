@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-package studio.artificery.lib.utils
+package studio.artificery.lib.api.functions
 
 /*? if fabric {*/
 import net.fabricmc.loader.api.FabricLoader
@@ -16,7 +16,7 @@ import net.fabricmc.loader.api.FabricLoader
 
 import java.nio.file.Path
 
-object PathUtils {
+object Path {
     fun getConfigDir(): Path {
         /*? if fabric {*/
         return FabricLoader.getInstance().configDir
