@@ -14,7 +14,7 @@ object ServerUtils {
     var SERVER: MinecraftServer? = null
 
     /**
-     * @return The currently active minecraft server instance.
+     * @return The currently active [MinecraftServer] instance.
      */
     fun currentServer(): MinecraftServer? {
         return SERVER
