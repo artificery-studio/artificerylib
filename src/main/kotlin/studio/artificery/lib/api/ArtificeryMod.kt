@@ -21,6 +21,7 @@ import org.apache.logging.log4j.Logger
  * A `common` Mod Class.
  *
  * Enforces an instantiation of a [logger] & [modId].
+ * Use [ArtificeryModExt] to enforce a config file to be used.
  */
 abstract class ArtificeryMod(protected val modId: String) {
     protected val logger: Logger by lazy {
