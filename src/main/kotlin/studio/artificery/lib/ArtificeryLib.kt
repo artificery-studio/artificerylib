@@ -9,13 +9,17 @@
 package studio.artificery.lib
 
 import studio.artificery.lib.api.ArtificeryMod
-import studio.artificery.lib.utils.CompatUtils.getModVersion
+import studio.artificery.lib.api.functions.Compat.getModVersion
+import studio.artificery.lib.api.functions.Server.SERVER
 
 /*? if fabric {*/
 import net.fabricmc.api.ModInitializer
-import net.fabricmc.loader.api.FabricLoader
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 /*?} elif neoforge {*/
 /*import net.neoforged.fml.common.Mod
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.server.ServerStartingEvent
+import net.neoforged.neoforge.event.server.ServerStoppedEvent
 *//*?}*/
 
 const val MOD_ID = "artificerylib"
@@ -30,10 +34,16 @@ class ArtificeryLib : ArtificeryMod(MOD_ID)/*? if fabric {*/, ModInitializer /*?
 
     /*? if fabric{*/
     override fun onInitialize() {
+        ServerLifecycleEvents.SERVER_STARTING.register { server -> SERVER = server }
+        ServerLifecycleEvents.SERVER_STOPPED.register { _ -> SERVER = null }
+
         initialize()
     }
     /*?} elif neoforge{*/
     /*init {
+        NeoForge.EVENT_BUS.addListener { event: ServerStartingEvent -> SERVER = event.server }
+        NeoForge.EVENT_BUS.addListener { _: ServerStoppedEvent -> SERVER = null }
+
         initialize()
     }
     *//*?}*/

@@ -21,6 +21,7 @@ import org.apache.logging.log4j.Logger
  * A `common` Mod Class.
  *
  * Enforces an instantiation of a [logger] & [modId].
+ * Use [ArtificeryModExt] to enforce a config file to be used.
  */
 abstract class ArtificeryMod(protected val modId: String) {
     protected val logger: Logger by lazy {
@@ -31,9 +32,9 @@ abstract class ArtificeryMod(protected val modId: String) {
 
     companion object {
         /**
-         * Returns an [Identifier] for the given namespace and path.
+         * [Identifier] of the given namespace and path.
          */
-        fun identifierOf(namespace: String, path: String): Identifier =
+        fun Identifier.of(namespace: String, path: String): Identifier =
             Identifier.fromNamespaceAndPath(namespace, path)
     }
 }

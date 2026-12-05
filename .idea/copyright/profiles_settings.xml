@@ -1,3 +1,19 @@
 <component name="CopyrightManager">
-  <settings default="Artificery MPL-2.0" />
+    <settings default="Artificery MPL-2.0">
+        <module2copyright>
+            <element module="Project Files" copyright="Artificery MPL-2.0" />
+        </module2copyright>
+        <LanguageOptions name="Groovy">
+            <option name="fileTypeOverride" value="1" />
+        </LanguageOptions>
+        <LanguageOptions name="JavaScript">
+            <option name="fileTypeOverride" value="1" />
+        </LanguageOptions>
+        <LanguageOptions name="Properties">
+            <option name="fileTypeOverride" value="1" />
+        </LanguageOptions>
+        <LanguageOptions name="TypeScript">
+            <option name="fileTypeOverride" value="1" />
+        </LanguageOptions>
+    </settings>
 </component>

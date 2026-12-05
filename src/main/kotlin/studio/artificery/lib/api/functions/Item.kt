@@ -6,11 +6,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-package studio.artificery.lib.utils
+package studio.artificery.lib.api.functions
 
 import net.minecraft.world.item.ItemStack
 
-object ItemUtils {
+object Item {
     /**
      * Checks if the [ItemStack] can be increased by the amount specified without exceeding it's maximum stack size
      */

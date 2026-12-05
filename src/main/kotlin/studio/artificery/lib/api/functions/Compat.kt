@@ -6,15 +6,15 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-package studio.artificery.lib.utils
+package studio.artificery.lib.api.functions
 
 /*? if fabric {*/
 import net.fabricmc.loader.api.FabricLoader
-/*?} else if neoforge {*/
+/*?} elif neoforge {*/
 /*import net.neoforged.fml.ModList
 *//*?}*/
 
-object CompatUtils {
+object Compat {
     /**
      * Checks if a mod by ID is loaded.
      * @return `true`/`false`
